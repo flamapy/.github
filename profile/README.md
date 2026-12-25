@@ -1,19 +1,82 @@
-## Hi there 👋
+# flamapy
 
-We present a Python-based AAFM framework that takes into consideration previous AAFM tool designs and enables multi-solver and multi-metamodel support for the integration of AAFM tooling on the Python ecosystem.
-The main features of the framework are:
-* Easy to extend by enabling the creation of new plugins following a semi-automatic generator approach.
-* Support multiple variability models. Currently, it provides support for cardinality-based feature models. However, it is easy to integrate others such as attributed feature models
-* Support multiple solvers. Currently, it provides support for SAT and BDD metasolvers, which enables more than ten different solvers.
-* Support multiple operations. It is developed, having in mind multi-model operations and single-model operations. Currently, it provides more than ten operations for cardinality-based feature models
+**flamapy is a Python framework for the automated analysis of feature models.** It reads the model of a software product line and
+answers questions about it: whether it has products and how many, which features are dead, or which constraint causes a conflict.
+Each solver and each kind of model is a plugin, so you install only what you need and can add your own.
 
-<!--
+[Website](https://www.flamapy.org) · [Documentation](https://docs.flamapy.org) · [Try it in your browser](https://ide.flamapy.org) · [VS Code extension](https://marketplace.visualstudio.com/items?itemName=diversolab.flamapy)
 
-**Here are some ideas to get you started:**
+```bash
+pip install flamapy
+```
 
-🙋‍♀️ A short introduction - what is your organization all about?
-🌈 Contribution guidelines - how can the community get involved?
-👩‍💻 Useful resources - where can the community find your docs? Is there anything else the community should know?
-🍿 Fun facts - what does your team eat for breakfast?
-🧙 Remember, you can do mighty things with the power of [Markdown](https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
--->
+```python
+from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
+
+model = FLAMAFeatureModel("model.uvl")
+print(model.satisfiable())
+print(model.dead_features())
+```
+
+## Core
+
+| Repository | What it is |
+|---|---|
+| [flamapy](https://github.com/flamapy/flamapy) | The package to install: the main plugins, the command line and the Python interface |
+| [flamapy_fw](https://github.com/flamapy/flamapy_fw) | The framework: it finds the plugins and connects them |
+| [cudd_native](https://github.com/flamapy/cudd_native) | Logic2BDD on CUDD, to build the BDDs of large models |
+| [afmparser](https://github.com/flamapy/afmparser) | Parser of the AFM format, from the FaMa tool |
+
+## Interfaces
+
+| Repository | What it is |
+|---|---|
+| [flamapy-ide](https://github.com/flamapy/flamapy-ide) | The web IDE. It runs [in your browser](https://ide.flamapy.org), without a server |
+| [vscode_extension](https://github.com/flamapy/vscode_extension) | The extension for [VS Code](https://marketplace.visualstudio.com/items?itemName=diversolab.flamapy) |
+| [flamapy_rest](https://github.com/flamapy/flamapy_rest) | The REST API |
+| [flamapy-mcp](https://github.com/flamapy/flamapy-mcp) | An MCP server, to use flamapy from language models (in early development) |
+| [flamapy.conf](https://github.com/flamapy/flamapy.conf) | A configurator of products that runs in the browser |
+
+## Framework plugins
+
+The first four come with `pip install flamapy`, and the next three with `pip install "flamapy[all-solvers]"`.
+
+| Repository | What it adds |
+|---|---|
+| [fm_metamodel](https://github.com/flamapy/fm_metamodel) | Feature models, and their formats: UVL, FeatureIDE, Glencoe, AFM, SPLOT and more |
+| [pysat_metamodel](https://github.com/flamapy/pysat_metamodel) | Analysis with SAT solvers, and diagnosis of conflicts |
+| [bdd_metamodel](https://github.com/flamapy/bdd_metamodel) | Analysis with binary decision diagrams |
+| [z3_metamodel](https://github.com/flamapy/z3_metamodel) | Analysis with Z3, for features and attributes with values |
+| [dnnf_metamodel](https://github.com/flamapy/dnnf_metamodel) | Exact counting in large models, with d-DNNF and d4 |
+| [sdd_metamodel](https://github.com/flamapy/sdd_metamodel) | Exact counting and analysis with sentential decision diagrams |
+| [sharpsat_metamodel](https://github.com/flamapy/sharpsat_metamodel) | Approximate counting and almost uniform sampling, with ApproxMC and UniGen |
+| [smt_metamodel](https://github.com/flamapy/smt_metamodel) | Models for SMT solvers |
+| [configurator_metamodel](https://github.com/flamapy/configurator_metamodel) | Configuration of a product step by step, by questions |
+| [dependency_network_metamodel](https://github.com/flamapy/dependency_network_metamodel) | Models of dependency networks |
+| [bdd_metamodel_colosal](https://github.com/flamapy/bdd_metamodel_colosal) | The BDD plugin of UNED, based on bdd4va |
+
+## IDE plugins
+
+The same plugin works in the web IDE and in VS Code. Each page says how to install it.
+
+| Repository | What it does |
+|---|---|
+| [FeatureDraw](https://github.com/flamapy/flamapyide-plugin-featuredraw) | Draws, arranges and exports feature models · [page](https://www.flamapy.org/flamapyide-plugin-featuredraw/) |
+| [Doctor](https://github.com/flamapy/flamapyide-plugin-doctor) | Finds the problems of a model, explains them and offers checked fixes · [page](https://www.flamapy.org/flamapyide-plugin-doctor/) |
+| [Paper](https://github.com/flamapy/flamapyide-plugin-paper) | Exports the diagram in TikZ, the metrics and the constraints for a paper · [page](https://www.flamapy.org/flamapyide-plugin-paper/) |
+| [Lessons](https://github.com/flamapy/flamapyide-plugin-lessons) | Exercises to learn feature models, checked by flamapy · [page](https://www.flamapy.org/flamapyide-plugin-lessons/) |
+
+[How to write one](https://github.com/flamapy/flamapy-ide/blob/develop/docs/plugin-authoring.md)
+
+## Documentation
+
+| Repository | What it is |
+|---|---|
+| [flamapy_docs](https://github.com/flamapy/flamapy_docs) | The [documentation](https://docs.flamapy.org) |
+| [flamapy.github.io](https://github.com/flamapy/flamapy.github.io) | The [website](https://www.flamapy.org) |
+| [tutorial](https://github.com/flamapy/tutorial) | A tutorial with notebooks and slides, on flamapy and the UVL ecosystem |
+
+---
+
+Did you find a problem, or do you miss something? Open an issue in the repository it is about, or in
+[flamapy](https://github.com/flamapy/flamapy/issues) if you are not sure.
