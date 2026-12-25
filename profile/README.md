@@ -24,8 +24,6 @@ print(model.dead_features())
 |---|---|
 | [flamapy](https://github.com/flamapy/flamapy) | The package to install: the main plugins, the command line and the Python interface |
 | [flamapy_fw](https://github.com/flamapy/flamapy_fw) | The framework: it finds the plugins and connects them |
-| [cudd_native](https://github.com/flamapy/cudd_native) | Logic2BDD on CUDD, to build the BDDs of large models |
-| [afmparser](https://github.com/flamapy/afmparser) | Parser of the AFM format, from the FaMa tool |
 
 ## Interfaces
 
@@ -50,10 +48,17 @@ The first four come with `pip install flamapy`, and the next three with `pip ins
 | [dnnf_metamodel](https://github.com/flamapy/dnnf_metamodel) | Exact counting in large models, with d-DNNF and d4 |
 | [sdd_metamodel](https://github.com/flamapy/sdd_metamodel) | Exact counting and analysis with sentential decision diagrams |
 | [sharpsat_metamodel](https://github.com/flamapy/sharpsat_metamodel) | Approximate counting and almost uniform sampling, with ApproxMC and UniGen |
+| [cudd_native](https://github.com/flamapy/cudd_native) | Logic2BDD on CUDD, to build the BDDs of large models |
 | [smt_metamodel](https://github.com/flamapy/smt_metamodel) | Models for SMT solvers |
 | [configurator_metamodel](https://github.com/flamapy/configurator_metamodel) | Configuration of a product step by step, by questions |
 | [dependency_network_metamodel](https://github.com/flamapy/dependency_network_metamodel) | Models of dependency networks |
 | [bdd_metamodel_colosal](https://github.com/flamapy/bdd_metamodel_colosal) | The BDD plugin of UNED, based on bdd4va |
+
+## Additional parsers
+
+| Repository | What it is |
+|---|---|
+| [afmparser](https://github.com/flamapy/afmparser) | Parser of the AFM format, from the FaMa tool |
 
 ## IDE plugins
 
