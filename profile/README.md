@@ -49,10 +49,16 @@ The first four come with `pip install flamapy`, and the next three with `pip ins
 | [sdd_metamodel](https://github.com/flamapy/sdd_metamodel) | Exact counting and analysis with sentential decision diagrams |
 | [sharpsat_metamodel](https://github.com/flamapy/sharpsat_metamodel) | Approximate counting and almost uniform sampling, with ApproxMC and UniGen |
 | [cudd_native](https://github.com/flamapy/cudd_native) | Logic2BDD on CUDD, to build the BDDs of large models |
-| [smt_metamodel](https://github.com/flamapy/smt_metamodel) | Models for SMT solvers |
 | [configurator_metamodel](https://github.com/flamapy/configurator_metamodel) | Configuration of a product step by step, by questions |
-| [dependency_network_metamodel](https://github.com/flamapy/dependency_network_metamodel) | Models of dependency networks |
-| [bdd_metamodel_colosal](https://github.com/flamapy/bdd_metamodel_colosal) | The BDD plugin of UNED, based on bdd4va |
+
+## Variability in the wild
+
+### Cybersecurity dependency analysis
+
+| Repository | What it adds |
+|---|---|
+| [dependency_network_metamodel](https://github.com/flamapy/dependency_network_metamodel) | Models of the dependencies of a software project |
+| [smt_metamodel](https://github.com/flamapy/smt_metamodel) | Analysis of those models with SMT solvers: which configurations are valid, and which have the most or the least impact |
 
 ## Additional parsers
 
